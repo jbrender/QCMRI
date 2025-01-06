@@ -1,0 +1,48 @@
+QCMRI: Prostate MRI Quality Assessment
+A deep learning approach for early quality assessment of prostate MRI scans by predicting ADC map quality from T2-weighted images.
+Description
+Poor quality prostate MRI images, especially ADC maps, can lead to missed lesions and unnecessary repeat scans. This tool implements a multi-stage deep learning approach that analyzes T2-weighted images to predict the quality of subsequent ADC maps before their acquisition2
+. The model achieves 83% sensitivity and 90% negative predictive value in identifying potentially problematic scans, allowing for timely interventions during the imaging process2
+.
+Features
+Early quality prediction from T2-weighted images
+Multi-stage neural network assessment using Inception and ConvNext architectures
+Automated rectal cross-sectional area measurement as an interpretable quality metric
+Support for both single-site and multi-center imaging protocols
+Installation
+bash
+git clone https://github.com/ibrender/QCMRI.git
+cd QCMRI
+pip install -r requirements.txt
+Usage
+Configure the input paths in SI_RunAll.py:
+python
+# Path to T2-weighted images
+T2path = "path/to/your/T2/images"
+
+# Path to ADC maps
+ADCpath = "path/to/your/ADC/maps"
+
+# Unique identifier for the study
+StudyID = "your_study_id"
+Additional parameters can be modified in SI_initialize.py
+Run the quality assessment:
+bash
+python SI_RunAll.py
+Output
+The script generates:
+Individual image quality scores for T2 and ADC images
+Combined quality predictions
+Rectal cross-sectional area measurements
+Final quality assessment score
+Model Performance
+Dataset Type	Accuracy	NPV	Sensitivity	AUC
+Multicenter	74%	93%	83%	0.81
+In-house	94%	98%	75%	0.95
+Citation
+If you use this code in your research, please cite:
+Brender JR, et al. Predicting ADC Map Quality from T2-Weighted MRI: A Deep Learning Approach for Early Quality Assessment to Assist Point-of-Care2
+License
+This project is available under the MIT License.
+Contact
+For questions and support, please open an issue on the GitHub repository.
